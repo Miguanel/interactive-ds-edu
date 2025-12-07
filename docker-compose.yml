@@ -1,0 +1,21 @@
+# docker-compose.yml
+version: "3.9"
+
+services:
+  api:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    container_name: ds-edu-api
+    ports:
+      - "8000:8000"          # <-- udostępniamy port hostowi
+    environment:
+      - PYTHONUNBUFFERED=1   # przydatne przy logowaniu
+
+  frontend:
+    image: nginx:stable-alpine
+    container_name: ds-edu-frontend
+    volumes:
+      - ./frontend:/usr/share/nginx/html:ro   # statyczne pliki
+    ports:
+      - "8080:80"

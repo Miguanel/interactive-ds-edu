@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>Interaktywny System DS – Lista jednokierunkowa</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- BokehJS CDN -->
+    <script src="https://cdn.bokeh.org/bokeh/release/bokeh-3.4.0.min.js"></script>
+    <script src="https://cdn.bokeh.org/bokeh/release/bokeh-api-3.4.0.min.js"></script>
+</head>
+<body>
+    <h1>Lista jednokierunkowa – wizualizacja</h1>
+
+    <section id="controls">
+        <label for="value">Wartość:</label>
+        <input type="number" id="value" placeholder="np. 42">
+
+        <label for="after">Po (id):</label>
+        <input type="number" id="after" placeholder="pozostaw puste = początek">
+
+        <button id="btn-insert">Wstaw</button>
+        <button id="btn-refresh">Odśwież</button>
+    </section>
+
+    <section id="visualization">
+        <!-- Bokeh plot zostanie wstawiony tutaj -->
+    </section>
+
+    <section id="metrics">
+        <h3>Statystyki</h3>
+        <pre id="metrics-output">{}</pre>
+    </section>
+    <h2>Kolejka (FIFO)</h2>
+
+    <section id="queue-controls" class="controls">
+        <label for="queue-value">Wartość:</label>
+        <input type="number" id="queue-value" placeholder="np. 5">
+
+        <button id="queue-enqueue">Enqueue</button>
+        <button id="queue-dequeue">Dequeue</button>
+        <button id="queue-peek">Peek</button>
+        <button id="queue-clear">Clear</button>
+        <button id="queue-refresh">Odśwież</button>
+    </section>
+
+    <h3>Kolejka – stan (graf)</h3>
+    <div id="queue-visualization"></div>
+
+    <h3>Kolejka – statystyki</h3>
+    <pre id="queue-metrics-output">{}</pre>
+
+    <h2>Dynamiczny wektor (tablica)</h2>
+
+    <section id="vector-controls" class="controls">
+        <label for="vector-value">Wartość (push):</label>
+        <input type="number" id="vector-value" placeholder="np. 7">
+
+        <button id="vector-push">Push</button>
+        <button id="vector-pop">Pop</button>
+
+        <label for="vector-idx">Idx:</label>
+        <input type="number" id="vector-idx" placeholder="np. 0" style="width:60px;">
+        <label for="vector-idx-value">Nowa wartość:</label>
+        <input type="number" id="vector-idx-value" placeholder="np. 99">
+
+        <button id="vector-set">Set (idx)</button>
+        <button id="vector-get">Get (idx)</button>
+
+        <button id="vector-clear">Clear</button>
+        <button id="vector-refresh">Odśwież</button>
+    </section>
+
+    <h3>Wektor – wizualizacja</h3>
+    <div id="vector-visualization"></div>
+
+    <h3>Wektor – metryki</h3>
+    <pre id="vector-metrics-output">{}</pre>
+<h2>Drzewo binarne (BST)</h2>
+
+    <section id="tree-controls" class="controls">
+        <label for="tree-key">Klucz:</label>
+        <input type="number" id="tree-key" placeholder="np. 42">
+
+        <button id="tree-insert">Insert</button>
+        <button id="tree-delete">Delete</button>
+        <button id="tree-search">Search</button>
+
+        <button id="tree-inorder">Inorder</button>
+        <button id="tree-preorder">Preorder</button>
+        <button id="tree-postorder">Postorder</button>
+
+        <button id="tree-clear">Clear</button>
+        <button id="tree-refresh">Odśwież</button>
+    </section>
+
+    <h3>Wizualizacja drzewa</h3>
+    <div id="tree-visualization"></div>
+
+    <h3>Metryki drzewa</h3>
+    <pre id="tree-metrics-output">{}</pre>
+
+    <script src="app.js"></script>
+</body>
+</html>
